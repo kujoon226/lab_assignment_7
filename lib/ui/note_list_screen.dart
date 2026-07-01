@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-
+import '../auth_repository.dart';
 import '../providers/note_provider.dart';
 import 'add_note_screen.dart';
 
@@ -12,6 +12,14 @@ class NoteListScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Notes'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              await context.read<AuthRepository>().signOut();
+            },
+          ),
+        ],
       ),
       body: Consumer<NoteProvider>(
         builder: (context, provider, child) {
